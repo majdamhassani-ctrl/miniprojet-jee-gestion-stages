@@ -1,0 +1,50 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="ma.est.gestionstages.web.Html, ma.est.gestionstages.web.UtilisateurSession" %>
+<%
+UtilisateurSession utilisateurCourant = (UtilisateurSession) session.getAttribute("user");
+boolean admin = utilisateurCourant != null && "ADMIN".equals(utilisateurCourant.getRole());
+%>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestion des stages</title>
+    <link rel="icon" type="image/svg+xml" href="${pageContext.request.contextPath}/img/logo.svg">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+    <script src="${pageContext.request.contextPath}/js/app.js" defer></script>
+</head>
+<body>
+<% if (utilisateurCourant != null) { %>
+<header class="topbar">
+    <div class="topbar-in">
+        <a class="marque" href="${pageContext.request.contextPath}/app/dashboard">
+            <img src="${pageContext.request.contextPath}/img/logo.svg" alt="">
+            <span>Gestion<b>Stages</b></span>
+        </a>
+
+        <nav class="nav">
+            <a href="${pageContext.request.contextPath}/app/dashboard">Tableau de bord</a>
+            <% if (admin) { %>
+            <a href="${pageContext.request.contextPath}/app/entreprises">Entreprises</a>
+            <% } %>
+            <a href="${pageContext.request.contextPath}/app/offres">Offres</a>
+            <a href="${pageContext.request.contextPath}/app/candidatures"><%= admin ? "Candidatures" : "Mes candidatures" %></a>
+        </nav>
+
+        <div class="utilisateur">
+            <span class="avatar" data-nom="${Html.esc(sessionScope.user.nom)}"></span>
+            <span class="qui">
+                <strong>${Html.esc(sessionScope.user.nom)}</strong>
+                <small>${Html.esc(sessionScope.user.role)}</small>
+            </span>
+            <form method="post" action="${pageContext.request.contextPath}/app/logout" class="deconnexion">
+                <button class="lien">Déconnexion</button>
+            </form>
+        </div>
+    </div>
+</header>
+<main>
+<% } else { %>
+<main class="public">
+<% } %>
